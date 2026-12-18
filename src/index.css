@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --accent: #D4AF7A;
+  --accent-rgb: 212, 175, 122;
+  --accent-soft: rgba(212, 175, 122, 0.14);
+  --accent-glow: rgba(212, 175, 122, 0.085);
+  --surface-tint: rgba(212, 175, 122, 0.04);
+  --bg-obsidian: #09090B;
+}
+
+@theme {
+  --color-obsidian: #09090B;
+  --color-surface: #111215;
+  --color-ink: #F4F4F5;
+  --color-muted: #8B8D98;
+  --color-accent: var(--accent);
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-obsidian);
+    color: #F4F4F5;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: #F4F4F5;
+    overflow-x: clip;
+    transition: background-color 500ms ease, color 500ms ease;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #09090B;
+  }
+}
+
+.theme-sync {
+  transition: color 500ms ease, background-color 500ms ease, border-color 500ms ease;
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.font-mono-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Custom slim minimalist scrollbar synced with active accent */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.32);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.6);
+}
